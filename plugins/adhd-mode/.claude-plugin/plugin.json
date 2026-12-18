@@ -1,8 +1,0 @@
-{
-  "name": "adhd-mode",
-  "version": "0.4.0",
-  "description": "Two ADHD-friendly working modes: adhd-mode-slowdown brings one decision at a time and waits; adhd-mode-finish takes the wheel and drives the work to done.",
-  "author": {
-    "name": "Brandon Seaver"
-  }
-}

@@ -1,6 +1,8 @@
 {
   "name": "adhd-mode",
-  "version": "0.3.0",
-  "description": "One item at a time: a working mode that keeps replies short, decisions single, and every reply resumable. Off by default; /adhd-mode on turns it on.",
-  "author": { "name": "Brandon Seaver" }
+  "version": "0.4.0",
+  "description": "Two ADHD-friendly working modes: adhd-mode-slowdown brings one decision at a time and waits; adhd-mode-finish takes the wheel and drives the work to done.",
+  "author": {
+    "name": "Brandon Seaver"
+  }
 }

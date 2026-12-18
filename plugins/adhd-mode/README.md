@@ -1,44 +1,54 @@
 # adhd-mode
 
-A working mode for Claude Code: one item at a time, one decision per reply,
-and a status line on every reply so you can step away and pick back up.
+Two working modes for Claude Code, built for an ADHD brain. They aim at
+opposite ends of the same problem, so only one is on at a time.
 
-It was built for an ADHD brain, but it is just a pacing rule. It changes how
-the conversation moves, not the goal, the quality bar, or the safety rules.
-It says nothing about sub-agents, models, or effort.
+| Skill | Use it when | What Claude does |
+|-------|-------------|------------------|
+| `adhd-mode-slowdown` | Too much is coming at you at once | Brings one decision at a time as a short card, then stops and waits |
+| `adhd-mode-finish` | You're done steering and want it finished | Takes the wheel and drives the work to done without asking at each step |
 
-## What it does
+Neither mode changes the goal, the quality bar, or your safety rules. They
+change the pace and who carries the coordination.
 
-The mode is off until you run `/adhd-mode on`. While it is on:
+## adhd-mode-slowdown
 
-- Claude orders the work internally and tells you how many items there are.
+Off until you ask. Turn it on with `/adhd-mode:adhd-mode-slowdown`, or just
+say "slow down" or "one thing at a time."
+
+- Claude orders the work and tells you the count, not the list.
 - Each reply starts with `N of M · <title> · <done> done · <parked> parked`.
-- Each reply carries one decision as a fixed card of one-line bullets:
-  what, why, the recommendation with a % leaning, and the main risk.
-- Claude tracks the agreed items in its task list as it goes, without
-  showing you the list.
-- Claude stops and waits for you. It never works ahead on later items.
-- After you decide, it does the item, reports what it verified, and brings
-  the next one in the same reply.
+- Each reply carries one decision as a fixed card: what, why, the
+  recommendation with a % leaning, and the main risk.
+- Claude stops and waits. It never works ahead on later items.
+- After you decide, it does the item, says what it verified, and brings the
+  next one.
 - "Skip" or "park" sets an item aside without losing it. "Where are we?"
   gets open, done, and parked.
-- Each next item follows from your last answer. It is never a fixed
-  questionnaire.
-- Silence is never approval. Irreversible or outward-facing actions are
-  confirmed right before they happen, even after a general "go."
+- Silence is never approval. Anything irreversible or outward-facing is
+  confirmed right before it happens.
 
-A quick question or lookup is not an item; it just gets answered.
+Turn it off with `/adhd-mode:adhd-mode-slowdown off` or "exit slowdown."
 
-## Switching it off and on
+## adhd-mode-finish
 
-- `/adhd-mode on` turns it on. `/adhd-mode <request>` turns it on and
-  answers the request under the mode.
-- `/adhd-mode off` or "exit ADHD mode" turns it off for the session.
-- `CLAUDE_MODE_ADHD=on` has the session-start hook turn it on in every
-  session. Put it in the `env` block of `~/.claude/settings.json` for every
-  session, in a repo's `.claude/settings.json` for one repo, or on the command
-  line for one run.
-- Headless SDK runs never get the mode, so unattended work does not stall.
+Hand the work over with `/adhd-mode:adhd-mode-finish`, or in plain words:
+"take the wheel," "bring it home," "you handle the rest."
+
+- Claude works out the finish line from the session and states it in two
+  or three lines, then acts.
+- It makes routine choices itself and doesn't stop to ask "should I
+  continue?"
+- It checks enough to trust the result, then stops checking.
+- It brings you only a decision that really matters, one at a time.
+- A handoff is not approval for production writes, remote-device changes,
+  pushes to shared branches, sending or publishing, unrecoverable deletes,
+  or new credentials. Those still need your OK.
+- It ends with a truthful state: **done**, **ready for approval**, or
+  **blocked**.
+
+Stop it with `/adhd-mode:adhd-mode-finish off`, "stop," or by turning
+slowdown on.
 
 ## Install
 
@@ -47,16 +57,31 @@ A quick question or lookup is not an item; it just gets answered.
 /plugin install adhd-mode@brndnsvr
 ```
 
-Start a new session and run `/adhd-mode on`. The next reply will carry a
-status line.
+Start a new session. Both skills are then available.
+
+## Upgrading from 0.3.x
+
+0.4.0 replaces the single `/adhd-mode on|off` skill:
+
+- `/adhd-mode on` is now `/adhd-mode:adhd-mode-slowdown` (same card-at-a-time
+  mode).
+- The SessionStart hook and the `CLAUDE_MODE_ADHD` variable are gone. Turn
+  slowdown on in the session when you want it; you can remove the variable
+  from your settings.
+- `adhd-mode-finish` is new.
+
+To update an existing install:
+
+```text
+/plugin marketplace update brndnsvr
+/plugin update adhd-mode@brndnsvr
+```
 
 ## Layout
 
 ```text
-skills/adhd-mode/SKILL.md   the /adhd-mode switch
-skills/adhd-mode/mode.md    the mode text; the single source
-hooks/hooks.json            SessionStart hook (opt-in)
-scripts/session-start.sh    injects mode.md as session context
+skills/adhd-mode-slowdown/SKILL.md   the slowdown switch
+skills/adhd-mode-slowdown/mode.md    the slowdown mode text
+skills/adhd-mode-finish/SKILL.md     the finish handoff
+skills/adhd-mode-finish/finish.md    the finish workflow
 ```
-
-To change the wording, edit `mode.md`. Nothing else holds a copy.

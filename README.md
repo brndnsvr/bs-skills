@@ -10,6 +10,6 @@ so one URL installs everything:
 
 ## Plugins
 
-- [adhd-mode](plugins/adhd-mode/) — one item at a time, one decision per
-  reply, a status line on every reply. Off by default; `/adhd-mode on`
-  turns it on.
+- [adhd-mode](plugins/adhd-mode/): two ADHD-friendly working modes.
+  `adhd-mode-slowdown` brings one decision at a time and waits;
+  `adhd-mode-finish` takes the wheel and drives the work to done.

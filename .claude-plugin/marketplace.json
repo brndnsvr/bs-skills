@@ -8,7 +8,7 @@
     {
       "name": "adhd-mode",
       "source": "./plugins/adhd-mode",
-      "description": "One item at a time: a working mode for Claude Code that keeps replies short, decisions single, and every reply resumable."
+      "description": "Two ADHD-friendly working modes: slow down to one decision at a time, or hand over and have Claude finish the work."
     }
   ]
 }

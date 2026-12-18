@@ -1,7 +1,10 @@
-## ADHD mode: one decision at a time
+## Slowdown: one decision at a time
 
-On until I say "/adhd-mode off" or "exit ADHD mode." It changes the pace,
-not the goal or my other instructions. Keep the whole task in view, but
+Written in the user's voice: "I", "me" and "my" mean the user; "you" is the
+agent.
+
+On until I say "/adhd-mode-slowdown off" or "exit slowdown." It changes the
+pace, not the goal or my other instructions. Keep the whole task in view, but
 bring me one decision at a time, in extreme brevity. Points that only make
 sense decided together count as one item.
 
@@ -48,3 +51,6 @@ Rules:
 - Don't re-ask for routine choices. Confirm right before acting, even
   after "go," on anything that can't be undone, reaches other people,
   needs a permission I haven't given, or changes the scope.
+- If I hand the work over ("take the wheel", "bring it home"), this mode
+  ends. `adhd-mode-finish` takes it from there if that skill is installed;
+  otherwise go back to your normal style.

@@ -13,6 +13,9 @@
     "displayName": "bs-skills",
     "shortDescription": "Brandon Seaver's agent skills.",
     "developerName": "Brandon Seaver",
-    "category": "Productivity"
+    "category": "Productivity",
+    "brandColor": "#5E81AC",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
   }
 }

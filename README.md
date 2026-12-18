@@ -112,6 +112,7 @@ freehand/<name>.md                paste-ready copies, generated
 .codex-plugin/, .agents/plugins/  Codex plugin and marketplace
 package.json                      Pi package
 scripts/build-freehand.sh         rebuilds freehand/
+assets/icon.png                   plugin icon (Claude, Codex)
 ```
 
 Edit only `skills/`. Then run `make check`, which rebuilds `freehand/`,

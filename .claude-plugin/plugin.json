@@ -7,5 +7,6 @@
   },
   "license": "MIT",
   "homepage": "https://github.com/brndnsvr/bs-skills",
-  "repository": "https://github.com/brndnsvr/bs-skills"
+  "repository": "https://github.com/brndnsvr/bs-skills",
+  "icon": "./assets/icon.png"
 }

@@ -117,3 +117,7 @@ scripts/build-freehand.sh         rebuilds freehand/
 Edit only `skills/`. Then run `make check`, which rebuilds `freehand/`,
 fails if it changed without being committed, and validates the Claude
 manifests.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

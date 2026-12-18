@@ -5,6 +5,7 @@
   "author": {
     "name": "Brandon Seaver"
   },
+  "license": "MIT",
   "homepage": "https://github.com/brndnsvr/bs-skills",
   "repository": "https://github.com/brndnsvr/bs-skills",
   "skills": "./skills/",

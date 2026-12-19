@@ -11,6 +11,7 @@ Claude Code, Codex, Pi, or freehand (paste into any AI chat).
 | `adhd-mode-finish` | You're done steering and want it finished | Takes the wheel and drives the work to done without asking at each step |
 | `session-kanban` | You've lost track of what the session is juggling | Draws one read-only board: Backlog, In flight, Blocked on you, Done (verified) |
 | `quality-watch` | Something must keep working (a feed, scraper, app or flow) | Checks it on a schedule, restores a known good state when safe, and makes at most one proven improvement |
+| `wrap-up-to-archive` | You want to close a session without losing anything | Lists every thread, verifies what landed, then closes, finishes the rest after one GO, or parks it in a handoff |
 
 The two ADHD modes are opposites, so only one is on at a time. Neither
 changes the goal, the quality bar, or your safety rules; they change the pace
@@ -74,6 +75,20 @@ Run the skill to set up a watch, run one check, or ask for status.
 - Ships a small ledger script (`scripts/watch.py`, Python 3.10+, standard
   library only) and tests under `evals/`.
 
+### wrap-up-to-archive
+
+Runs only when you call it by name; "done" or "wrap up" alone never starts it.
+
+- Lists every thread in the session and checks what actually landed (repos,
+  files, services) without changing anything.
+- Marks each thread Done, Open or Drop, with proof for Done.
+- Then one path: close and save what was learned; or ask one batch of
+  decisions, wait for GO, and finish the rest; or park what's stuck in a
+  handoff note.
+- Pushes, shared trackers, production writes and anything that reaches another
+  person still need your OK. It archives the session only where a tool can,
+  and only says so when the tool confirms.
+
 ## Install
 
 ### Claude Code
@@ -85,7 +100,7 @@ Run the skill to set up a watch, run one check, or ask for status.
 
 Skills are namespaced by the plugin: `/bs-skills:adhd-mode-slowdown`,
 `/bs-skills:adhd-mode-finish`, `/bs-skills:session-kanban`,
-`/bs-skills:quality-watch`. Plain words work too.
+`/bs-skills:quality-watch`, `/bs-skills:wrap-up-to-archive`. Plain words work too.
 
 ### Codex
 
@@ -112,6 +127,7 @@ For any chat or agent without skill support, open the file in
 - [`freehand/adhd-mode-finish.md`](freehand/adhd-mode-finish.md)
 - [`freehand/session-kanban.md`](freehand/session-kanban.md)
 - [`freehand/quality-watch.md`](freehand/quality-watch.md) (rules only; the ledger script needs the full skill folder)
+- [`freehand/wrap-up-to-archive.md`](freehand/wrap-up-to-archive.md)
 
 Any other agent that reads `SKILL.md` folders can use `skills/<name>/` as is.
 

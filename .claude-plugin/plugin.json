@@ -1,7 +1,7 @@
 {
   "name": "bs-skills",
-  "version": "0.5.1",
-  "description": "Brandon Seaver's agent skills. Now: adhd-mode-slowdown (one decision at a time) and adhd-mode-finish (take the wheel and drive the work to done).",
+  "version": "0.6.0",
+  "description": "Brandon Seaver's agent skills. Now: adhd-mode-slowdown (one decision at a time), adhd-mode-finish (take the wheel and drive the work to done) and session-kanban (a board of what the session is carrying).",
   "author": {
     "name": "Brandon Seaver"
   },

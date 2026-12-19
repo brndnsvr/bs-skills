@@ -16,4 +16,5 @@ emit() {
 
 emit adhd-mode-slowdown mode.md 'Paste everything below the line into any AI chat or agent, as a message or in its custom instructions. Say "exit slowdown" to turn it off.'
 emit adhd-mode-finish finish.md 'Paste everything below the line into the chat when you hand the work over. Say "stop" to take control back.'
+emit session-kanban SKILL.md 'Paste everything below the line into the chat whenever you want a board of what the session is carrying. It only reads; it changes nothing.'
 echo "built: $(ls freehand | tr '\n' ' ')"

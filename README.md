@@ -9,6 +9,7 @@ Claude Code, Codex, Pi, or freehand (paste into any AI chat).
 |-------|-------------|---------------------|
 | `adhd-mode-slowdown` | Too much is coming at you at once | Brings one decision at a time as a short card, then stops and waits |
 | `adhd-mode-finish` | You're done steering and want it finished | Takes the wheel and drives the work to done without asking at each step |
+| `session-kanban` | You've lost track of what the session is juggling | Draws one read-only board: Backlog, In flight, Blocked on you, Done (verified) |
 
 The two ADHD modes are opposites, so only one is on at a time. Neither
 changes the goal, the quality bar, or your safety rules; they change the pace
@@ -48,6 +49,17 @@ Hand the work over by running the skill, or in plain words: "take the wheel,"
 
 Stop it with "stop," the skill's `off` argument, or by turning slowdown on.
 
+### session-kanban
+
+Run the skill, or ask "show me a kanban of what you have."
+
+- Builds the board from the session's task list, any tracker file it keeps,
+  and the conversation. It changes nothing and starts no work.
+- Cards it hasn't re-checked carry ⚠️ and say "not checked"; it never guesses
+  a state.
+- Ends with the quickest unblock: what you can say to clear one blocked card.
+- `fresh` re-reads the tracker first; a column name shows only that column.
+
 ## Install
 
 ### Claude Code
@@ -58,7 +70,7 @@ Stop it with "stop," the skill's `off` argument, or by turning slowdown on.
 ```
 
 Skills are namespaced by the plugin: `/bs-skills:adhd-mode-slowdown`,
-`/bs-skills:adhd-mode-finish`. Plain words work too.
+`/bs-skills:adhd-mode-finish`, `/bs-skills:session-kanban`. Plain words work too.
 
 ### Codex
 
@@ -83,6 +95,7 @@ For any chat or agent without skill support, open the file in
 
 - [`freehand/adhd-mode-slowdown.md`](freehand/adhd-mode-slowdown.md)
 - [`freehand/adhd-mode-finish.md`](freehand/adhd-mode-finish.md)
+- [`freehand/session-kanban.md`](freehand/session-kanban.md)
 
 Any other agent that reads `SKILL.md` folders can use `skills/<name>/` as is.
 

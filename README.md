@@ -10,6 +10,7 @@ Claude Code, Codex, Pi, or freehand (paste into any AI chat).
 | `adhd-mode-slowdown` | Too much is coming at you at once | Brings one decision at a time as a short card, then stops and waits |
 | `adhd-mode-finish` | You're done steering and want it finished | Takes the wheel and drives the work to done without asking at each step |
 | `session-kanban` | You've lost track of what the session is juggling | Draws one read-only board: Backlog, In flight, Blocked on you, Done (verified) |
+| `quality-watch` | Something must keep working (a feed, scraper, app or flow) | Checks it on a schedule, restores a known good state when safe, and makes at most one proven improvement |
 
 The two ADHD modes are opposites, so only one is on at a time. Neither
 changes the goal, the quality bar, or your safety rules; they change the pace
@@ -60,6 +61,19 @@ Run the skill, or ask "show me a kanban of what you have."
 - Ends with the quickest unblock: what you can say to clear one blocked card.
 - `fresh` re-reads the tracker first; a column name shows only that column.
 
+### quality-watch
+
+Run the skill to set up a watch, run one check, or ask for status.
+
+- Each pass collects, judges against the contract and the last good result,
+  recovers once when it is safe, and records sanitized evidence.
+- At most one independent improvement across the whole watch, shared by every
+  session and schedule. Zero is a fine outcome.
+- Never loosens a check to get a pass, and a scheduled tick can't widen the
+  watch.
+- Ships a small ledger script (`scripts/watch.py`, Python 3.10+, standard
+  library only) and tests under `evals/`.
+
 ## Install
 
 ### Claude Code
@@ -70,7 +84,8 @@ Run the skill, or ask "show me a kanban of what you have."
 ```
 
 Skills are namespaced by the plugin: `/bs-skills:adhd-mode-slowdown`,
-`/bs-skills:adhd-mode-finish`, `/bs-skills:session-kanban`. Plain words work too.
+`/bs-skills:adhd-mode-finish`, `/bs-skills:session-kanban`,
+`/bs-skills:quality-watch`. Plain words work too.
 
 ### Codex
 
@@ -96,6 +111,7 @@ For any chat or agent without skill support, open the file in
 - [`freehand/adhd-mode-slowdown.md`](freehand/adhd-mode-slowdown.md)
 - [`freehand/adhd-mode-finish.md`](freehand/adhd-mode-finish.md)
 - [`freehand/session-kanban.md`](freehand/session-kanban.md)
+- [`freehand/quality-watch.md`](freehand/quality-watch.md) (rules only; the ledger script needs the full skill folder)
 
 Any other agent that reads `SKILL.md` folders can use `skills/<name>/` as is.
 

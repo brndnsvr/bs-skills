@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quality Watch"
+  short_description: "Monitor quality and prove one independent improvement"
+  default_prompt: "Use $quality-watch to check this project, verify any recovery, and make at most one proven improvement from your own review."

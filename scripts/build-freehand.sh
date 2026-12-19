@@ -17,4 +17,5 @@ emit() {
 emit adhd-mode-slowdown mode.md 'Paste everything below the line into any AI chat or agent, as a message or in its custom instructions. Say "exit slowdown" to turn it off.'
 emit adhd-mode-finish finish.md 'Paste everything below the line into the chat when you hand the work over. Say "stop" to take control back.'
 emit session-kanban SKILL.md 'Paste everything below the line into the chat whenever you want a board of what the session is carrying. It only reads; it changes nothing.'
+emit quality-watch SKILL.md 'Paste everything below the line into the chat to run a quality watch. The full skill also ships a ledger script (scripts/watch.py, Python 3.10+) and reference pages; without them, keep the watch state and the one-improvement allowance in a file yourself.'
 echo "built: $(ls freehand | tr '\n' ' ')"
